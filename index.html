@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="google-site-verification" content="_ly00JBmuJb1Lj8H4ionsqiiQBo-vqPfa1F17FLREjU" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Being A DIK — Complete Review & Beginner's Guide</title>
+<style>
+  :root{
+    --ink: #14181f;
+    --ink-soft: #1e232d;
+    --paper: #f6f3ec;
+    --paper-dim: #e8e2d3;
+    --amber: #d8973c;
+    --amber-soft: #f0c48a;
+    --line: rgba(246,243,236,0.14);
+    --font-display: 'Iowan Old Style', 'Georgia', 'Times New Roman', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html{ scroll-behavior: smooth; }
+  body{
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a{ color: inherit; }
+  img{ max-width:100%; display:block; }
+
+  .wrap{ max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Header ---------- */
+  header{
+    position: sticky; top:0; z-index: 50;
+    background: rgba(20,24,31,0.86);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 18px 24px;
+  }
+  .brand{
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    letter-spacing: 0.02em;
+    display:flex; align-items:center; gap:10px;
+  }
+  .brand-mark{
+    width: 12px; height: 12px;
+    background: var(--amber);
+    transform: rotate(45deg);
+    flex-shrink:0;
+  }
+  nav.links{ display:flex; gap: 32px; list-style:none; }
+  nav.links a{
+    text-decoration:none;
+    font-size: 0.92rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: rgba(246,243,236,0.7);
+    transition: color 0.2s ease;
+  }
+  nav.links a:hover, nav.links a:focus-visible{ color: var(--amber-soft); }
+
+  .menu-btn{
+    display:none;
+    background:none; border:none; cursor:pointer;
+    width: 28px; height: 20px; position:relative;
+  }
+  .menu-btn span{
+    position:absolute; left:0; width:100%; height:2px; background: var(--paper);
+    transition: all 0.25s ease;
+  }
+  .menu-btn span:nth-child(1){ top:0; }
+  .menu-btn span:nth-child(2){ top:9px; }
+  .menu-btn span:nth-child(3){ top:18px; }
+  .menu-btn.open span:nth-child(1){ transform: translateY(9px) rotate(45deg); }
+  .menu-btn.open span:nth-child(2){ opacity:0; }
+  .menu-btn.open span:nth-child(3){ transform: translateY(-9px) rotate(-45deg); }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding: 96px 0 72px;
+    position: relative;
+    overflow:hidden;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      radial-gradient(600px 300px at 85% 20%, rgba(216,151,60,0.16), transparent 70%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--amber-soft);
+    display:flex; align-items:center; gap: 10px;
+    margin-bottom: 20px;
+  }
+  .eyebrow::before{ content:""; width:28px; height:1px; background: var(--amber-soft); }
+
+  .hero h1{
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 6vw, 4.4rem);
+    line-height: 1.05;
+    max-width: 16ch;
+    font-weight: 500;
+  }
+  .hero h1 em{ color: var(--amber); font-style: normal; }
+
+  .hero p.lede{
+    margin-top: 24px;
+    max-width: 58ch;
+    font-size: 1.1rem;
+    color: rgba(246,243,236,0.78);
+  }
+
+  .hero-meta{
+    display:flex; flex-wrap:wrap; gap: 28px;
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+  .hero-meta div{ min-width: 120px; }
+  .hero-meta .num{
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    color: var(--amber-soft);
+  }
+  .hero-meta .lbl{
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(246,243,236,0.55);
+  }
+
+  /* ---------- Section shell ---------- */
+  section{ padding: 80px 0; border-bottom: 1px solid var(--line); }
+  section.paper{
+    background: var(--paper);
+    color: var(--ink);
+    border-bottom: none;
+  }
+  .section-head{ margin-bottom: 44px; max-width: 60ch; }
+  .section-head .eyebrow{ color: var(--amber); }
+  .section-head h2{
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 500;
+  }
+  section.paper .eyebrow{ color: #a35f18; }
+  section.paper .eyebrow::before{ background:#a35f18; }
+
+  /* ---------- Branch diagram (signature element) ---------- */
+  .branch{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-top: 8px;
+    border: 1px solid var(--line);
+  }
+  .branch-node{
+    padding: 28px 24px;
+    border-right: 1px solid var(--line);
+    position: relative;
+  }
+  .branch-node:last-child{ border-right:none; }
+  .branch-node .tag{
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber-soft);
+  }
+  .branch-node h3{
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    margin-top: 10px;
+    font-weight: 500;
+  }
+  .branch-node p{
+    margin-top: 10px;
+    font-size: 0.92rem;
+    color: rgba(246,243,236,0.7);
+  }
+
+  /* ---------- Feature grid ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .card{
+    background: var(--ink);
+    padding: 32px;
+  }
+  .card h3{
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+    font-weight: 500;
+    color: var(--amber-soft);
+  }
+  .card p{ color: rgba(246,243,236,0.72); font-size: 0.96rem; }
+
+  /* ---------- Requirements table ---------- */
+  .req-wrap{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .req-col{
+    background: rgba(20,24,31,0.03);
+    border: 1px solid rgba(20,24,31,0.12);
+    padding: 28px;
+  }
+  .req-col h3{
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #a35f18;
+    display:inline-block;
+  }
+  .req-col ul{ list-style:none; }
+  .req-col li{
+    display:flex; justify-content:space-between;
+    padding: 10px 0;
+    border-bottom: 1px dashed rgba(20,24,31,0.15);
+    font-size: 0.94rem;
+  }
+  .req-col li:last-child{ border-bottom:none; }
+  .req-col li span:first-child{ color: rgba(20,24,31,0.55); }
+  .req-col li span:last-child{ font-weight:600; text-align:right; }
+
+  /* ---------- Tips list ---------- */
+  .tips{
+    counter-reset: tip;
+    display:grid;
+    gap: 0;
+  }
+  .tip{
+    display:grid;
+    grid-template-columns: 64px 1fr;
+    gap: 20px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: start;
+  }
+  .tip:last-child{ border-bottom:none; }
+  .tip::before{
+    counter-increment: tip;
+    content: counter(tip, decimal-leading-zero);
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+    color: var(--amber);
+  }
+  .tip p{ color: rgba(246,243,236,0.78); }
+  .tip strong{ color: var(--paper); }
+
+  /* ---------- FAQ ---------- */
+  details{
+    border-bottom: 1px solid rgba(20,24,31,0.14);
+    padding: 20px 0;
+  }
+  details summary{
+    cursor:pointer;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    list-style:none;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  details summary::-webkit-details-marker{ display:none; }
+  details summary::after{
+    content:"+";
+    font-size: 1.4rem;
+    color: #a35f18;
+    transition: transform 0.2s ease;
+  }
+  details[open] summary::after{ transform: rotate(45deg); }
+  details p{ margin-top: 14px; color: rgba(20,24,31,0.75); max-width: 68ch; }
+
+  /* ---------- Footer ---------- */
+  footer{
+    background: var(--ink-soft);
+    padding: 56px 0 32px;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid var(--line);
+  }
+  .footer-grid h4{
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--amber-soft);
+    margin-bottom: 16px;
+  }
+  .footer-grid ul{ list-style:none; }
+  .footer-grid li{ margin-bottom: 10px; }
+  .footer-grid a{
+    text-decoration:none;
+    color: rgba(246,243,236,0.68);
+    font-size: 0.92rem;
+  }
+  .footer-grid a:hover{ color: var(--amber-soft); }
+  .footer-note p{
+    color: rgba(246,243,236,0.6);
+    font-size: 0.92rem;
+    max-width: 44ch;
+  }
+  .footer-bottom{
+    display:flex; justify-content:space-between; align-items:center;
+    padding-top: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.82rem;
+    color: rgba(246,243,236,0.45);
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 860px){
+    .grid{ grid-template-columns: 1fr; }
+    .branch{ grid-template-columns: 1fr; }
+    .branch-node{ border-right:none; border-bottom: 1px solid var(--line); }
+    .req-wrap{ grid-template-columns: 1fr; }
+    .footer-grid{ grid-template-columns: 1fr; gap: 28px; }
+  }
+
+  @media (max-width: 720px){
+    nav.links{
+      position:absolute; top:100%; left:0; right:0;
+      background: var(--ink);
+      flex-direction:column;
+      padding: 20px 24px;
+      gap: 18px;
+      border-bottom: 1px solid var(--line);
+      display:none;
+    }
+    nav.links.open{ display:flex; }
+    .menu-btn{ display:block; }
+    .hero{ padding: 64px 0 48px; }
+    section{ padding: 56px 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ transition:none !important; }
+  }
+
+  :focus-visible{
+    outline: 2px solid var(--amber-soft);
+    outline-offset: 3px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav wrap">
+    <div class="brand"><span class="brand-mark"></span>Being A DIK</div>
+    <nav class="links" id="navLinks">
+      <a href="#overview">Overview</a>
+      <a href="#features">Features</a>
+      <a href="#requirements">Requirements</a>
+      <a href="#tips">Tips</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Visual Novel · PC Review</p>
+    <h1>Every conversation is a <em>fork in the road.</em></h1>
+    <p class="lede">
+      Being A DIK is a choice-driven visual novel set during a chaotic first year of college.
+      There's no single script here — who you trust, what you say, and who you become
+      changes from one playthrough to the next. For more reviews and updates, visit
+      <a href="https://beingadikapk.pro/" style="color:var(--amber-soft); text-decoration:underline;">beingadikapk.pro</a>.
+    </p>
+    <div class="hero-meta">
+      <div><div class="num">12+</div><div class="lbl">Main characters</div></div>
+      <div><div class="num">Branching</div><div class="lbl">Story structure</div></div>
+      <div><div class="num">18+</div><div class="lbl">Mature audience</div></div>
+      <div><div class="num">PC</div><div class="lbl">Platform</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="overview">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The setup</p>
+      <h2>A first year that doesn't play out the same way twice</h2>
+    </div>
+    <p style="max-width:70ch; color:rgba(246,243,236,0.78); font-size:1.02rem;">
+      The story follows a college freshman navigating a new campus, new roommates, and a
+      social circle that reacts to everything you do. Dialogue isn't just flavor text —
+      each option nudges a relationship, closes off a scene, or opens one you wouldn't
+      otherwise see. The game is built around that replay value: two players rarely end
+      up with the same story.
+    </p>
+
+    <div class="branch" style="margin-top:48px;">
+      <div class="branch-node">
+        <p class="tag">Path A</p>
+        <h3>Build trust</h3>
+        <p>Consistent, honest choices deepen a friendship and unlock its own scenes later on.</p>
+      </div>
+      <div class="branch-node">
+        <p class="tag">Path B</p>
+        <h3>Create friction</h3>
+        <p>Sharper, riskier choices open conflict-driven storylines with different stakes.</p>
+      </div>
+      <div class="branch-node">
+        <p class="tag">Path C</p>
+        <h3>Stay neutral</h3>
+        <p>Holding back changes how characters read you — and what they're willing to share.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="paper">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">What stands out</p>
+      <h2>The features players talk about most</h2>
+    </div>
+    <div class="grid" style="background:rgba(20,24,31,0.1); border-color:rgba(20,24,31,0.15);">
+      <div class="card" style="background:var(--paper);">
+        <h3 style="color:#a35f18;">Branching dialogue</h3>
+        <p style="color:rgba(20,24,31,0.72);">Choices carry weight across chapters, not just the scene you make them in.</p>
+      </div>
+      <div class="card" style="background:var(--paper);">
+        <h3 style="color:#a35f18;">Hand-drawn art</h3>
+        <p style="color:rgba(20,24,31,0.72);">Expressive character art and detailed backgrounds carry a lot of the storytelling.</p>
+      </div>
+      <div class="card" style="background:var(--paper);">
+        <h3 style="color:#a35f18;">Character depth</h3>
+        <p style="color:rgba(20,24,31,0.72);">Each major character has their own arc, motivations, and reactions to your choices.</p>
+      </div>
+      <div class="card" style="background:var(--paper);">
+        <h3 style="color:#a35f18;">Original score</h3>
+        <p style="color:rgba(20,24,31,0.72);">Music and ambient sound shift with tone, from lighthearted to genuinely tense.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="requirements">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Before you install</p>
+      <h2>PC system requirements</h2>
+    </div>
+    <div class="req-wrap" style="color:var(--ink);">
+      <div class="req-col" style="background:rgba(246,243,236,0.04); border-color:var(--line);">
+        <h3 style="color:var(--amber-soft); border-color:var(--amber);">Minimum</h3>
+        <ul>
+          <li><span style="color:rgba(246,243,236,0.55);">OS</span><span style="color:var(--paper);">Windows 10</span></li>
+          <li><span style="color:rgba(246,243,236,0.55);">Processor</span><span style="color:var(--paper);">Intel Core i3</span></li>
+          <li><span style="color:rgba(246,243,236,0.55);">Memory</span><span style="color:var(--paper);">4 GB RAM</span></li>
+          <li><span style="color:rgba(246,243,236,0.55);">Graphics</span><span style="color:var(--paper);">Integrated</span></li>
+          <li><span style="color:rgba(246,243,236,0.55);">Storage</span><span style="color:var(--paper);">15 GB</span></li>
+        </ul>
+      </div>
+      <div class="req-col" style="background:rgba(246,243,236,0.04); border-color:var(--line);">
+        <h3 style="color:var(--amber-soft); border-color:var(--amber);">Recommended</h3>
+        <ul>
+          <li><span style="color:rgba(246,243,236,0.55);">OS</span><span style="color:var(--paper);">Windows 11</span></li>
+          <li><span style="color:rgba(246,243,236,0.55);">Processor</span><span style="color:var(--paper);">Intel Core i5 / AMD equiv.</span></li>
+          <li><span style="color:rgba(246,243,236,0.55);">Memory</span><span style="color:var(--paper);">8 GB RAM</span></li>
+          <li><span style="color:rgba(246,243,236,0.55);">Graphics</span><span style="color:var(--paper);">Dedicated GPU</span></li>
+          <li><span style="color:rgba(246,243,236,0.55);">Storage</span><span style="color:var(--paper);">SSD</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tips" class="paper">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Beginner tips</p>
+      <h2>Getting the most out of a first playthrough</h2>
+    </div>
+    <div class="tips" style="color:var(--ink);">
+      <div class="tip">
+        <p><strong style="color:var(--ink);">Read every line.</strong> Small dialogue details often set up payoffs several chapters later.</p>
+      </div>
+      <div class="tip">
+        <p><strong style="color:var(--ink);">Save often, and save wide.</strong> Keeping saves at key decision points makes it easy to revisit a fork later.</p>
+      </div>
+      <div class="tip">
+        <p><strong style="color:var(--ink);">Don't rush big choices.</strong> The most consequential decisions rarely announce themselves in advance.</p>
+      </div>
+      <div class="tip">
+        <p><strong style="color:var(--ink);">Play it straight the first time.</strong> Save the riskier or more chaotic choices for a second run.</p>
+      </div>
+      <div class="tip">
+        <p><strong style="color:var(--ink);">Expect a second playthrough.</strong> Replaying with different choices is where a lot of the game's content lives.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">FAQ</p>
+      <h2>Common questions</h2>
+    </div>
+    <div style="color:var(--ink); background:var(--paper); padding:8px 28px; border-radius:2px;">
+      <details open>
+        <summary style="color:var(--ink);">Is this game story-heavy or gameplay-heavy?</summary>
+        <p>It's primarily a visual novel — the core experience is reading, dialogue choices, and branching consequences rather than action or mechanics.</p>
+      </details>
+      <details>
+        <summary style="color:var(--ink);">Do choices really change the ending?</summary>
+        <p>Yes. Major decisions affect which scenes you see, how characters treat you, and which of several endings you land on.</p>
+      </details>
+      <details>
+        <summary style="color:var(--ink);">Is it appropriate for all ages?</summary>
+        <p>No — this is a mature-audience (18+) title with adult themes, and it should be treated accordingly.</p>
+      </details>
+      <details>
+        <summary style="color:var(--ink);">What should I do if the game won't launch?</summary>
+        <p>Restart your PC, update your graphics drivers, and verify your installation files are complete before trying again.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-note">
+        <h4>Being A DIK — Review</h4>
+        <p>An independent look at the story, characters, and design of one of the more talked-about
+        choice-driven visual novels on PC.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#requirements">Requirements</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="#tips">Beginner tips</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom wrap" style="padding-left:0; padding-right:0;">
+      <span>© 2026 Independent review. Not affiliated with the game's publisher.</span>
+      <span>Mature content — 18+</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    menuBtn.classList.toggle('open', isOpen);
+    menuBtn.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', false);
+    });
+  });
+</script>
+
+</body>
+</html>
